@@ -1,4 +1,9 @@
-# CoPE: Correcting Propagated and Coupled Compression Errors
+# Correcting Propagated and Coupled Compression Errors for Post-Training LLM Pruning
+
+Official implementation of **CoPE**.
+
+**Paper:** arXiv link coming soon.
+<!-- Once the paper is posted, replace the line above with: **Paper:** [arXiv](https://arxiv.org/abs/<arXiv-ID>). -->
 
 CoPE is a post-training pruning method for decoder-only language models. It corrects
 the weight target used by a pruning backend to account for activation errors from
@@ -19,6 +24,8 @@ adapters target Transformers 4.53.0. Supported model families: OPT, LLaMA,
 Qwen2, and Qwen3.
 
 ```bash
+git clone https://github.com/lhm2002/CoPE.git
+cd CoPE
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
