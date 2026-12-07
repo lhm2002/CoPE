@@ -1,0 +1,17 @@
+/_archive/
+/.venv/
+/pruning_venv/
+/cache/
+/logs/
+/outputs/
+/tmp/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.cache
+*.pt
+*.pth
+*.safetensors
+.env
+.env.*

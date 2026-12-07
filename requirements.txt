@@ -1,0 +1,8 @@
+# Dependencies for pruning, perplexity, and zero-shot evaluation.
+# Install a CUDA-enabled PyTorch build appropriate for your system when needed.
+numpy>=1.24,<3
+torch>=2.1
+transformers==4.53.0
+datasets>=3.0,<4
+sentencepiece>=0.2
+lm-eval>=0.4.9,<0.5
