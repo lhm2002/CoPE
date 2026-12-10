@@ -1,8 +1,10 @@
-# Correcting Propagated and Coupled Compression Errors for Post-Training LLM Pruning
+# [Correcting Propagated and Coupled Compression Errors for Post-Training LLM Pruning][paper]
 
 Official implementation of **CoPE**.
 
-**Paper:** [arXiv:2612.14972](https://arxiv.org/abs/2612.14972)
+**Paper:** [![arXiv:2612.14972](https://img.shields.io/badge/arXiv-2612.14972-B31B1B?logo=arxiv&logoColor=white)][paper]
+
+[paper]: https://arxiv.org/abs/2612.14972
 
 CoPE is a post-training pruning method for decoder-only language models. It corrects
 the weight target used by a pruning backend to account for activation errors from
