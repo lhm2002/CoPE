@@ -2,8 +2,7 @@
 
 Official implementation of **CoPE**.
 
-**Paper:** arXiv link coming soon.
-<!-- Once the paper is posted, replace the line above with: **Paper:** [arXiv](https://arxiv.org/abs/<arXiv-ID>). -->
+**Paper:** [arXiv:2612.14972](https://arxiv.org/abs/2612.14972)
 
 CoPE is a post-training pruning method for decoder-only language models. It corrects
 the weight target used by a pruning backend to account for activation errors from
