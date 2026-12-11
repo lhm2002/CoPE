@@ -20,9 +20,8 @@ in **Magnitude+CoPE** and **ADMM+CoPE**. For OPT, this means `fc1` and `fc2` sta
 ## Installation
 
 Use Python 3.11 or newer. Install a CUDA-enabled PyTorch build for large-model
-experiments; CPU is suitable for the small tests below. The custom LLaMA/Qwen
-adapters target Transformers 4.53.0. Supported model families: OPT, LLaMA,
-Qwen2, and Qwen3.
+experiments. The custom LLaMA/Qwen adapters target Transformers 4.53.0.
+Supported model families: OPT, LLaMA, Qwen2, and Qwen3.
 
 ```bash
 git clone https://github.com/lhm2002/CoPE.git
@@ -96,15 +95,10 @@ Increasing `--stats_batch_size` is a separate speed/memory tradeoff for pruning.
 For a fair resource comparison, use separate processes, the same GPU and
 checkpoint, and the same calibration cache state.
 
-## Code and checks
+## Code layout
 
 - `main.py` — one-run CLI, evaluation, and resource reporting.
 - `prune.py` — teacher/student calibration streams, attention shift routing, and conditional Q/K solve.
 - `pruners/cope.py` — weight correction and sparse projection; `pruners/iterative.py` implements ADMM.
-- `tests/` — CPU tests with synthetic tensors and tiny models. No downloads are required.
-
-```bash
-python -m unittest discover -s tests -v
-```
 
 See [Third-party notices](THIRD_PARTY_NOTICES.md) for model adapter attribution.
