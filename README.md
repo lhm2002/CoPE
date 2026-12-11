@@ -78,9 +78,12 @@ fixed projection is pruned first. For RoPE models, the conditional solve uses a
 global-moment approximation, with grouped-query aggregation where needed.
 
 In N:M mode, **N is the number of retained weights** per group of M. SparseGPT
-selects each N:M mask at group entry, after earlier column compensation. Its
-unstructured mode uses a per-row budget within each column block, so it is not
-identical to the upstream unstructured SparseGPT mask rule.
+selects each N:M mask at group entry, after earlier column compensation. In
+unstructured mode, SparseGPT sets one score threshold across all rows in each
+column block, as in upstream SparseGPT. It masks all scores at or below the
+threshold, so the realized sparsity can exceed the requested fraction. The
+optional `--cross_row` solver retains its per-row budget on coupled Q/K
+projections; other projections use the SparseGPT block threshold.
 
 Use `--log_dir` to select an output directory. `cope_results.csv` contains a
 compact comparison, and `cope_results.jsonl` records the full configuration and

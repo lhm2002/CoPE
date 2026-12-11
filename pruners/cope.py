@@ -230,6 +230,8 @@ class CoPEPruner:
         prunen=0,
         prunem=0,
         return_err=False,
+        *,
+        unstructured_per_row=False,
     ):
         columns = W_slice.shape[-1]
         if prunen != 0:
@@ -238,6 +240,8 @@ class CoPEPruner:
                 f"prune_blocksize={blocksize} must be divisible by prunem={prunem} "
                 "for SparseGPT-style N:M pruning."
             )
+        elif not 0.0 <= sparsity <= 1.0:
+            raise ValueError("Require sparsity in [0, 1].")
         Q_slice = torch.zeros_like(W_slice)
         Err_all = torch.zeros_like(W_slice)
 
@@ -250,9 +254,16 @@ class CoPEPruner:
             U1 = U_col[col_start:col_end, col_start:col_end]
             if prunen:
                 mask = torch.zeros_like(W1, dtype=torch.bool)
-            else:
+            elif unstructured_per_row:
+                # The cross-row solver processes one row per head at a time.
                 score = W1.square() / U1.diagonal().square().clamp(min=1e-12)
                 mask = _make_prune_mask(score, sparsity)
+            else:
+                score = W1.square() / U1.diagonal().square()
+                # Upstream SparseGPT uses a zero-based rank and includes all ties.
+                # Clamp the rank only at 100% sparsity, where upstream indexes past the end.
+                k = min(int(score.numel() * sparsity) + 1, score.numel())
+                mask = score <= score.flatten().kthvalue(k).values
 
             for idx in range(col_end - col_start):
                 if prunen and idx % prunem == 0:
@@ -427,6 +438,7 @@ class CoPEPruner:
                         prunen,
                         prunem,
                         return_err=True,
+                        unstructured_per_row=True,
                     )
                     Q[:, idx_row, :] = Q_row
 
